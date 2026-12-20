@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Warm cream page, lavender tiles for what is hidden, dark glowing tiles for what is seen, gold for what to press. */
+@theme {
+  --color-void: #2b1749;
+  --color-navy: #141d49;
+  --color-panel: #ffffff;
+  --color-line: #e2d5f5;
+  --color-track: #e6dbfa;
+  --color-violet: #9472f3;
+  --color-grape: #6236d6;
+  --color-glow: #35d6ff;
+  --color-ink: #3b2167;
+  --color-muted: #6c5790;
+  --color-good: #0b7d4e;
+  --color-bad: #c9244b;
+  --color-amber: #a85500;
+  --color-silver: #5f6c8c;
+  --color-bronze: #a04f25;
+  --font-logo: "Rubik Variable", system-ui, sans-serif;
+  --font-display: "Lexend Variable", system-ui, sans-serif;
+  --font-body: "Lexend Variable", system-ui, sans-serif;
+  --font-script: "Caveat Variable", cursive;
+  --animate-shake: shake 0.4s ease-out;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-slam: slam 0.9s cubic-bezier(0.15, 0.9, 0.2, 1) both;
+}
+
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes breathe { 50% { opacity: 0.45; } }
+@keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+@keyframes drift { from { transform: translateY(-7px) rotate(-5deg); } to { transform: translateY(9px) rotate(6deg); } }
+@keyframes place { from { transform: scale(0.82); } }
+@keyframes slam { from { transform: scale(1.7); opacity: 0; } 30% { opacity: 1; } }
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: radial-gradient(70rem 40rem at 20% 0%, #fff0f0, transparent 70%), linear-gradient(120deg, #fff7f2, #fff3ea) fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+  button, a { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-grape); outline-offset: 3px; }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+/* The logo's voice, for the biggest moments only. */
+@utility wide { font-family: var(--font-logo); font-style: italic; font-weight: 900; }
+@utility nums { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .btn, .btn-round {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    font-weight: 700; color: var(--color-ink); background: #fff;
+    box-shadow: inset 0 0 0 1.5px #efe5fb, 0 6px 16px -6px #6d45dd45; transition: box-shadow 0.15s, transform 0.1s, filter 0.15s;
+  }
+  .btn { min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 1.5rem; }
+  .btn-round { width: 2.9rem; height: 2.9rem; flex-shrink: 0; border-radius: 50%; }
+  .btn:hover:not(:disabled), .btn-round:hover { box-shadow: inset 0 0 0 1.5px var(--color-violet), 0 8px 20px -6px #6d45dd66; }
+  .btn:active:not(:disabled), .btn-round:active { transform: translateY(3px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-go, .key-sun { color: #4f2708; background: radial-gradient(60% 70% at 50% 0%, #fff3a6aa, transparent), linear-gradient(#ffd84d, #ffb02a); }
+  .btn-go { box-shadow: inset 0 2px 0 #fff6, inset 0 -3px 0 #f0901a, 0 12px 24px -10px #e58a1499; }
+  .btn-go:hover:not(:disabled) { filter: brightness(1.05); box-shadow: inset 0 2px 0 #fff6, inset 0 -3px 0 #f0901a, 0 14px 30px -8px #e58a14bb; }
+  .btn-stop { color: var(--color-bad); }
+  .btn-stop:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--color-bad); }
+
+  /* The three large buttons on the start page. */
+  .key { display: flex; align-items: center; gap: 1.1rem; border-radius: 2.2rem; padding: 1rem 1.5rem; transition: transform 0.12s, box-shadow 0.15s, filter 0.15s; }
+  .key:hover { transform: translateY(-2px); }
+  .key:active { transform: translateY(3px); }
+  .key-sun { border-radius: 4rem; box-shadow: inset 0 3px 0 #fff8, inset 0 -5px 0 #f28f17, 0 20px 36px -14px #e58a14aa; }
+  .key-white { background: linear-gradient(#fff, #fdf8ff); box-shadow: inset 0 0 0 1.5px #f1e7fb, inset 0 -3px 0 #eee2f8, 0 14px 30px -12px #6d45dd50; }
+
+  .field {
+    width: 100%; min-height: 3.4rem; padding: 0 1.1rem; border-radius: 1.1rem; font-size: 1.15rem;
+    background: #fff; box-shadow: inset 0 0 0 1.5px #cdbcea;
+  }
+  .field:focus { outline: none; box-shadow: inset 0 0 0 2.5px var(--color-grape); }
+
+  .slogan { font-family: var(--font-logo); font-style: italic; rotate: -2deg; }
+  .loose { display: block; aspect-ratio: 1; border-radius: 24%; animation: drift ease-in-out infinite alternate; }
+
+  /* A memory tile: two faces that turn over. */
+  .tile { position: relative; aspect-ratio: 1; perspective: 600px; border-radius: 22%; }
+  .tile-body { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.38s cubic-bezier(0.3, 0.8, 0.3, 1); }
+  .tile[data-seen="true"] .tile-body { transform: rotateY(180deg); }
+  .tile-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22%; backface-visibility: hidden; transition: background-color 0.15s, box-shadow 0.15s; }
+  .tile-back {
+    font-family: var(--font-display); font-weight: 800; color: #fff;
+    background: radial-gradient(75% 60% at 35% 18%, #cdb9ff, transparent 75%), linear-gradient(165deg, #ab8dfa, #8660ea);
+    box-shadow: inset 0 2px 0 #ffffff80, inset 0 -4px 0 #7450d8, 0 8px 14px -6px #6d45dd70;
+  }
+  .tile-front { transform: rotateY(180deg); color: #fff; background: radial-gradient(80% 80% at 50% 35%, #263a7c, var(--color-navy)); box-shadow: inset 0 0 0 2.5px #7be6ff, 0 0 14px -1px var(--color-glow); }
+  button.tile:not(:disabled) .tile-body { transition: transform 0.38s cubic-bezier(0.3, 0.8, 0.3, 1), translate 0.1s, filter 0.15s; }
+  button.tile:hover:not(:disabled) .tile-body { filter: brightness(1.08); translate: 0 -2px; }
+  button.tile:active:not(:disabled) .tile-body { translate: 0 3px; }
+  .tile[data-tone="empty"] .tile-face { background: #f3eafc; box-shadow: inset 0 0 0 2px #dfd0f5; }
+  .tile[data-tone="lit"] .tile-face { color: #4f2708; background: linear-gradient(#ffdb5c, #ffae26); box-shadow: inset 0 2px 0 #fff9, 0 0 30px 2px #ffb52e; }
+  .tile[data-tone="picked"] .tile-face { color: #fff; background: var(--color-ink); box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--color-ink); }
+  .tile[data-tone="marked"] .tile-face { color: #4f2708; background: linear-gradient(#ffdb5c, #ffae26); box-shadow: 0 0 0 4px #fff, 0 0 24px 4px #ffb52e; }
+  .tile[data-tone="good"] .tile-face { color: #06331f; background: linear-gradient(#62eba8, #2fcb82); box-shadow: inset 0 2px 0 #fff8, 0 0 26px 0 #2fcb82aa; }
+  .tile[data-tone="bad"] .tile-face { color: #fff; background: linear-gradient(#ff8097, #e23d61); box-shadow: inset 0 2px 0 #fff6, 0 0 22px -2px #e23d61aa; }
+  .tile[data-tone="good"] .tile-face svg, .tile[data-tone="bad"] .tile-face svg, .tile[data-tone="lit"] .tile-face svg { color: inherit !important; }
+  /* One ring leaves a tile when it turns out right. */
+  .tile[data-tone="good"]::after { content: ""; position: absolute; inset: 0; border-radius: 22%; border: 3px solid #2fcb82; animation: ring 0.6s ease-out both; pointer-events: none; }
+
+  /* Digits drawn with tiles. */
+  .dot { aspect-ratio: 1; border-radius: 24%; background: #ecdffa; transition: background-color 0.18s, box-shadow 0.18s, transform 0.18s; }
+  .dot[data-on="true"] { background: linear-gradient(160deg, color-mix(in srgb, currentColor 60%, white), currentColor 60%); box-shadow: inset 0 2px 0 #fff8, 0 0.03em 0.07em -0.02em currentColor; }
+  .dot[data-on="false"] { transform: scale(0.86); }
+
+  /* The whole screen answers, once. */
+  .flash { position: fixed; inset: 0; z-index: 30; pointer-events: none; animation: flash 0.65s ease-out both; }
+}
+
+html[data-calm="true"] :is(*, ::before, ::after) { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
