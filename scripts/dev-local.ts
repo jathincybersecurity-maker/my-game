@@ -14,7 +14,7 @@ await startLocalSupabase({ port: dbPort, ...keys });
 const env = {
   ...process.env,
   NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${dbPort}`,
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: keys.anonKey,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: keys.anonKey,
   SUPABASE_SERVICE_ROLE_KEY: keys.serviceKey,
 };
 const next = ["node_modules/next/dist/bin/next"];

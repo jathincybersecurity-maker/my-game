@@ -21,6 +21,7 @@ const ERRORS = {
   bad_nickname: [400, "Enter a nickname between 1 and 16 characters."],
   bad_code: [400, "A room code has 6 letters or numbers."],
   not_configured: [503, "The game isn't connected to its database yet. Add the Supabase settings from the README."],
+  not_installed: [503, "The database is connected but the game isn't installed in it yet. Run the two files in supabase/migrations in Supabase's SQL Editor."],
   database: [503, "The game server didn't respond. Try again in a moment."],
   offline: [0, "You're offline. Check your connection and try again."],
 } as const;

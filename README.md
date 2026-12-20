@@ -41,7 +41,7 @@ If you use the Supabase CLI, `supabase link` and then `supabase db push` does st
 | Variable | Value | Who can see it |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Project URL | Everyone |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Publishable key, or the legacy `anon` key | Everyone. It can only listen to live updates |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key, or the legacy `anon` key. `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works | Everyone. It can only listen to live updates |
 | `SUPABASE_SERVICE_ROLE_KEY` | Secret key, or the legacy `service_role` key | Server only. Never share it |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Public address for QR codes, such as `https://memory-flash.vercel.app` | Everyone |
 | `HOST_PASSCODE` | Optional. If set, people need it to create a room | Server only |
@@ -133,7 +133,7 @@ LOCAL_ANON_KEY=local npm run start:local
 Then, in a second terminal:
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421 NEXT_PUBLIC_SUPABASE_ANON_KEY=local npm run test:load -- --players 100
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=local npm run test:load -- --players 100
 ```
 
 It plays a full ten-minute game. Add `--minutes 2` for a short one. Every simulated player joins, syncs its clock, fetches each board, answers at human speed and sometimes double taps. At the end it compares every final score with what that player was told.

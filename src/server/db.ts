@@ -24,8 +24,10 @@ export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise
     throw new AppError("database");
   }
   if (!res.ok) {
-    console.error(`Database call ${fn} failed`, res.status, (await res.text()).slice(0, 500));
-    throw new AppError("database");
+    const text = await res.text();
+    console.error(`Database call ${fn} failed`, res.status, text.slice(0, 500));
+    // PostgREST's code for a function that does not exist.
+    throw new AppError(text.includes("PGRST202") ? "not_installed" : "database");
   }
   const data = (await res.json()) as T & { error?: ErrorCode };
   if (data && typeof data === "object" && data.error) throw new AppError(data.error);

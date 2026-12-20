@@ -132,7 +132,7 @@ check(thief.status === 403, "a player cannot start the game");
 // Realtime: hold one listening connection per player, as the real pages do.
 let heardStart = 0;
 const sockets: WebSocket[] = [];
-const rtUrl = process.env.NEXT_PUBLIC_SUPABASE_URL, rtKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const rtUrl = process.env.NEXT_PUBLIC_SUPABASE_URL, rtKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const realtime = !o["no-realtime"] && rtUrl && rtKey;
 if (realtime) {
   await Promise.all(bots.map(() => new Promise<void>((done) => {

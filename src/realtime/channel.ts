@@ -4,7 +4,7 @@ type Handler = (event: string, payload: Record<string, unknown>) => void;
 let client: Promise<SupabaseClient | null> | null = null;
 
 async function connect() {
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !key) return null;
   const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
   // With the local database, a phone has to reach the computer by its network address.

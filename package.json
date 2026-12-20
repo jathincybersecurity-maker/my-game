@@ -21,6 +21,7 @@
     "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/lexend": "^5.3.1",
     "@fontsource-variable/rubik": "^5.3.1",
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
