@@ -52,6 +52,10 @@ The Free plan allows 200 Realtime connections and 100 messages a second across t
 
 The game does not depend on Realtime to be correct. If messages are lost, pages check the server every few seconds and carry on.
 
+### Example to-do page
+
+`/todos` is Supabase's starter example and is not part of the game. To fill it, run `supabase/examples/todos.sql` in the SQL Editor. Until then the page says the list couldn't be loaded.
+
 ## Deploy on Vercel
 
 1. Push the code to GitHub.
